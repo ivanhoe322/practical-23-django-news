@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }}{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h2 style="margin-top:0;">{{ article.title }}</h2>
+    <div class="muted" style="margin-bottom: 12px;">
+      by {{ article.author.username }} · {{ article.created_at|date:"d.m.Y H:i" }}
+    </div>
+    <div style="white-space: pre-wrap; line-height: 1.5;">
+      {{ article.content }}
+    </div>
+  </div>
+
+  <p><a href="/">← Back to list</a></p>
+{% endblock %}

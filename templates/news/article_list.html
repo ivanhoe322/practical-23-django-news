@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Latest news{% endblock %}
+
+{% block content %}
+  <form method="get" class="search">
+    <input type="text" name="q" placeholder="Search by title..." value="{{ request.GET.q|default:'' }}">
+    <button type="submit">Search</button>
+  </form>
+
+  {% if articles %}
+    {% for article in articles %}
+      <div class="card">
+        <h2 style="margin: 0 0 6px 0;">
+          <a href="{% url 'article_detail' article.pk %}">{{ article.title }}</a>
+        </h2>
+        <div class="muted">
+          by {{ article.author.username }} · {{ article.created_at|date:"d.m.Y H:i" }}
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="card">
+      <p style="margin:0;">No published news yet.</p>
+    </div>
+  {% endif %}
+{% endblock %}
